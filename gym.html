@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-Day PPL + Upper/Lower — Final Custom Split</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #f5f0e8;
+    --surface: #ede8df;
+    --card:    #fff8ee;
+    --border:  #d8cfc0;
+    --push:    #e84b1a;
+    --pull:    #1a6fe8;
+    --legs:    #18a84a;
+    --upper:   #9b2de0;
+    --lower:   #d4840a;
+    --rest:    #94a3b8;
+    --ink:     #1a1410;
+    --ink2:    #6b5e52;
+    --ink3:    #a09080;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:'Syne',sans-serif; overflow-x:hidden; }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:0; opacity:.6;
+  }
+
+  /* HERO */
+  .hero { position:relative; padding:56px 48px 48px; border-bottom:2px solid var(--ink); overflow:hidden; z-index:1; }
+  .hero-bg-text {
+    position:absolute; bottom:-20px; right:-10px;
+    font-family:'Archivo Black',sans-serif; font-size:clamp(80px,14vw,180px);
+    color:transparent; -webkit-text-stroke:1.5px rgba(26,20,16,0.07);
+    line-height:1; pointer-events:none; user-select:none; letter-spacing:-4px;
+  }
+  .hero-eyebrow { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--push); margin-bottom:16px; opacity:0; animation:slideIn .5s .1s forwards; }
+  .hero h1 { font-family:'Archivo Black',sans-serif; font-size:clamp(44px,7vw,88px); line-height:.95; letter-spacing:-2px; color:var(--ink); opacity:0; animation:slideIn .6s .2s forwards; }
+  .hero h1 .line2 { display:block; color:transparent; -webkit-text-stroke:2px var(--ink); }
+  .hero-desc { max-width:600px; margin-top:18px; font-size:14px; color:var(--ink2); line-height:1.7; font-weight:400; opacity:0; animation:slideIn .6s .35s forwards; }
+  .hero-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; opacity:0; animation:slideIn .6s .5s forwards; }
+  .chip { border:1.5px solid var(--border); border-radius:2px; padding:6px 14px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); background:var(--card); }
+  .chip b { color:var(--ink); }
+  @keyframes slideIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  /* LAYOUT */
+  .main { max-width:1120px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+  .section { padding:52px 0 0; }
+  .sec-label { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--ink3); margin-bottom:6px; }
+  .sec-title { font-family:'Archivo Black',sans-serif; font-size:34px; letter-spacing:-1px; color:var(--ink); margin-bottom:28px; line-height:1; }
+
+  /* CALENDAR */
+  .calendar { display:grid; grid-template-columns:repeat(7,1fr); border:2px solid var(--ink); border-radius:8px; overflow:hidden; }
+  .cal-day { border-right:1.5px solid var(--ink); position:relative; overflow:hidden; }
+  .cal-day:last-child { border-right:none; }
+  .cal-header { padding:10px 14px 8px; border-bottom:1.5px solid var(--ink); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+  .cal-body { padding:14px 14px 18px; }
+  .cal-num { font-family:'Archivo Black',sans-serif; font-size:36px; line-height:1; letter-spacing:-1px; margin-bottom:6px; }
+  .cal-type { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+  .cal-muscles { font-size:11px; color:var(--ink2); line-height:1.5; font-weight:400; }
+  .cal-accent { position:absolute; bottom:0; left:0; right:0; height:4px; }
+  .day-push .cal-header{background:rgba(232,75,26,.08);color:var(--push)} .day-push .cal-num,.day-push .cal-type{color:var(--push)} .day-push .cal-accent{background:var(--push)}
+  .day-pull .cal-header{background:rgba(26,111,232,.08);color:var(--pull)} .day-pull .cal-num,.day-pull .cal-type{color:var(--pull)} .day-pull .cal-accent{background:var(--pull)}
+  .day-legs .cal-header{background:rgba(24,168,74,.08);color:var(--legs)} .day-legs .cal-num,.day-legs .cal-type{color:var(--legs)} .day-legs .cal-accent{background:var(--legs)}
+  .day-rest .cal-header{background:rgba(148,163,184,.1);color:var(--rest)} .day-rest .cal-num,.day-rest .cal-type{color:var(--rest)} .day-rest .cal-accent{background:var(--rest)}
+  .day-upper .cal-header{background:rgba(155,45,224,.08);color:var(--upper)} .day-upper .cal-num,.day-upper .cal-type{color:var(--upper)} .day-upper .cal-accent{background:var(--upper)}
+  .day-lower .cal-header{background:rgba(212,132,10,.08);color:var(--lower)} .day-lower .cal-num,.day-lower .cal-type{color:var(--lower)} .day-lower .cal-accent{background:var(--lower)}
+
+  /* TABS */
+  .tabs-row { display:flex; gap:0; border:2px solid var(--ink); border-radius:6px; overflow:hidden; flex-wrap:wrap; }
+  .tab-btn { flex:1; min-width:120px; padding:11px 8px; border:none; background:var(--card); font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; color:var(--ink2); border-right:1.5px solid var(--ink); transition:all .18s; font-weight:700; }
+  .tab-btn:last-child { border-right:none; }
+  .tab-btn:hover { background:var(--surface); color:var(--ink); }
+  .tab-btn.active { color:#fff; }
+  .tab-btn.t-push.active  { background:var(--push);  border-color:var(--push); }
+  .tab-btn.t-pull.active  { background:var(--pull);  border-color:var(--pull); }
+  .tab-btn.t-legs.active  { background:var(--legs);  border-color:var(--legs); color:#000; }
+  .tab-btn.t-upper.active { background:var(--upper); border-color:var(--upper); }
+  .tab-btn.t-lower.active { background:var(--lower); border-color:var(--lower); color:#000; }
+  .panels-wrap { border:2px solid var(--ink); border-top:none; border-radius:0 0 8px 8px; overflow:hidden; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .panel-header { padding:16px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1.5px solid var(--border); }
+  .panel-title { font-family:'Archivo Black',sans-serif; font-size:22px; letter-spacing:-.5px; }
+  .panel-meta  { font-size:12px; color:var(--ink2); font-family:'IBM Plex Mono',monospace; }
+  .p-push  .panel-header{background:rgba(232,75,26,.06)}   .p-push  .panel-title{color:var(--push)}
+  .p-pull  .panel-header{background:rgba(26,111,232,.06)}  .p-pull  .panel-title{color:var(--pull)}
+  .p-legs  .panel-header{background:rgba(24,168,74,.06)}   .p-legs  .panel-title{color:var(--legs)}
+  .p-upper .panel-header{background:rgba(155,45,224,.06)}  .p-upper .panel-title{color:var(--upper)}
+  .p-lower .panel-header{background:rgba(212,132,10,.06)}  .p-lower .panel-title{color:var(--lower)}
+
+  /* EXERCISE TABLE */
+  .ex-table { width:100%; border-collapse:collapse; background:var(--card); }
+  .ex-table thead tr { background:var(--surface); }
+  .ex-table th { padding:10px 18px; text-align:left; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ink3); border-bottom:1.5px solid var(--border); font-weight:500; }
+  .ex-table td { padding:13px 18px; border-bottom:1px solid var(--border); font-size:13px; vertical-align:top; }
+  .ex-table tr:last-child td { border-bottom:none; }
+  .ex-table tr:hover td { background:var(--surface); }
+  .ex-num    { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink3); white-space:nowrap; }
+  .ex-name   { font-weight:700; font-size:13px; color:var(--ink); margin-bottom:3px; }
+  .ex-target { font-size:11px; color:var(--ink3); font-weight:400; }
+  .ex-sets   { font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700; white-space:nowrap; }
+  .ex-rest   { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink2); white-space:nowrap; }
+  .ex-cue    { font-size:12px; color:var(--ink2); line-height:1.55; }
+
+  /* COMBO ROWS */
+  .combo-row td { background:rgba(24,168,74,.05); }
+  .combo-row:hover td { background:rgba(24,168,74,.1) !important; }
+  .combo-row.lower td { background:rgba(212,132,10,.05); }
+  .combo-row.lower:hover td { background:rgba(212,132,10,.1) !important; }
+
+  /* TAGS */
+  .focus-tag { display:inline-block; font-size:9px; font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:1px; padding:2px 6px; border-radius:2px; text-transform:uppercase; margin-left:6px; vertical-align:middle; }
+  .ft-str   { background:rgba(232,75,26,.12);  color:var(--push); }
+  .ft-hyp   { background:rgba(26,111,232,.12); color:var(--pull); }
+  .ft-sup   { background:rgba(24,168,74,.12);  color:var(--legs); }
+  .ft-warn  { background:rgba(212,132,10,.15); color:var(--lower); }
+  .ft-prg   { background:rgba(155,45,224,.12); color:var(--upper); }
+  .ft-combo { background:rgba(24,168,74,.18);  color:#0a6b2f; border:1px solid rgba(24,168,74,.3); }
+  .swap-badge { display:inline-flex; align-items:center; gap:3px; font-size:9px; font-family:'IBM Plex Mono',monospace; font-weight:700; letter-spacing:.5px; padding:2px 7px; border-radius:2px; background:rgba(24,168,74,.1); color:#0a6b2f; border:1px solid rgba(24,168,74,.3); margin-left:6px; vertical-align:middle; }
+
+  /* DIPS BOX */
+  .dips-box { padding:14px 18px 18px; background:rgba(155,45,224,.04); border-top:1px dashed var(--border); }
+  .dips-title { font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--upper); margin-bottom:10px; }
+  .dips-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .dip-card { background:var(--card); border:1.5px solid var(--border); border-radius:5px; padding:10px 12px; transition:border-color .15s; }
+  .dip-card:hover { border-color:var(--upper); }
+  .dip-name { font-weight:700; font-size:12px; color:var(--ink); margin-bottom:3px; }
+  .dip-note { font-size:11px; color:var(--ink2); line-height:1.45; }
+
+  /* PULL-UP PROGRESSION */
+  .pullup-prog { padding:14px 18px; background:rgba(26,111,232,.04); border-top:1px dashed var(--border); }
+  .prog-steps { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .prog-step { flex:1; min-width:160px; background:var(--card); border:1.5px solid var(--border); border-radius:5px; padding:10px 12px; }
+  .prog-step-num { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--pull); margin-bottom:4px; letter-spacing:1px; }
+  .prog-step-text { font-size:12px; color:var(--ink2); line-height:1.5; }
+
+  .panel-note { padding:12px 20px; background:var(--surface); border-top:1.5px solid var(--border); font-size:12px; color:var(--ink2); font-family:'IBM Plex Mono',monospace; }
+  .panel-note b { color:var(--ink); }
+
+  /* FREQUENCY TABLE */
+  .freq-table { width:100%; border-collapse:collapse; border:2px solid var(--ink); border-radius:8px; overflow:hidden; font-size:13px; }
+  .freq-table th { background:var(--ink); color:var(--bg); padding:10px 16px; text-align:left; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; font-weight:500; }
+  .freq-table td { padding:10px 16px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  .freq-table tr:last-child td { border-bottom:none; }
+  .freq-table tr:hover td { background:var(--surface); }
+  .muscle-name { font-weight:700; }
+  .hit-dot { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:3px 10px; border-radius:2px; }
+  .hit-2 { background:rgba(24,168,74,.12); color:var(--legs); }
+  .vol-bar-wrap { width:120px; height:6px; background:var(--border); border-radius:3px; display:inline-block; vertical-align:middle; }
+  .vol-bar { height:100%; border-radius:3px; }
+
+  /* WHY CARDS */
+  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .why-card { border:1.5px solid var(--border); border-radius:6px; padding:22px; background:var(--card); transition:border-color .2s, transform .2s; }
+  .why-card:hover { border-color:var(--ink); transform:translateY(-3px); }
+  .why-n { font-family:'Archivo Black',sans-serif; font-size:48px; line-height:1; margin-bottom:8px; color:transparent; -webkit-text-stroke:1.5px var(--ink); opacity:.15; }
+  .why-title { font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+  .why-body  { font-size:13px; color:var(--ink2); line-height:1.65; font-weight:400; }
+
+  /* DIVIDER */
+  .divider { height:1.5px; background:linear-gradient(90deg,transparent,var(--border) 20%,var(--border) 80%,transparent); margin:44px 0 0; }
+
+  /* COACH NOTE */
+  .coach-note { margin:48px 0 40px; padding:24px 28px; border:2px solid var(--ink); border-radius:8px; background:var(--ink); color:var(--bg); display:flex; gap:18px; align-items:flex-start; }
+  .coach-note .ava { font-size:32px; flex-shrink:0; }
+  .coach-note .cn-title { font-family:'Archivo Black',sans-serif; font-size:16px; margin-bottom:8px; letter-spacing:-.3px; }
+  .coach-note .cn-body  { font-size:13px; line-height:1.7; font-weight:400; opacity:.78; }
+
+  @media(max-width:800px){
+    .calendar{grid-template-columns:repeat(4,1fr)}
+    .why-grid{grid-template-columns:1fr}
+    .dips-grid{grid-template-columns:1fr 1fr}
+    .hero{padding:36px 20px 32px}
+    .main{padding:0 16px}
+    .tabs-row .tab-btn{min-width:80px;font-size:9px;padding:10px 6px}
+    .prog-steps{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg-text">FINAL</div>
+  <div style="max-width:1120px;margin:0 auto;position:relative;z-index:1;">
+    <div class="hero-eyebrow">// Your Final Custom 5-Day Hybrid Split — PPL + Upper / Lower</div>
+    <h1>PUSH · PULL · LEGS<br><span class="line2">+ UPPER · LOWER</span></h1>
+    <p class="hero-desc">Every muscle trained <strong>2× per week</strong>. All exercises personalised to your equipment and level. Leg Press + Leg Extension paired on both leg days for maximum quad development.</p>
+    <div class="hero-chips">
+      <div class="chip"><b>5</b> Training Days</div>
+      <div class="chip"><b>2×</b> Frequency / Muscle</div>
+      <div class="chip"><b>Thu</b> Strategic Rest</div>
+      <div class="chip"><b>~65–70 min</b> Sessions</div>
+      <div class="chip">Goal <b>Body Recomposition</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section">
+    <div class="sec-label">// Week Structure</div>
+    <div class="sec-title">YOUR 7-DAY BLUEPRINT</div>
+    <div class="calendar">
+      <div class="cal-day day-push"><div class="cal-header">Monday</div><div class="cal-body"><div class="cal-num">D1</div><div class="cal-type">PUSH</div><div class="cal-muscles">Chest<br>Shoulders<br>Triceps</div></div><div class="cal-accent"></div></div>
+      <div class="cal-day day-pull"><div class="cal-header">Tuesday</div><div class="cal-body"><div class="cal-num">D2</div><div class="cal-type">PULL</div><div class="cal-muscles">Back<br>Biceps<br>Rear Delts</div></div><div class="cal-accent"></div></div>
+      <div class="cal-day day-legs"><div class="cal-header">Wednesday</div><div class="cal-body"><div class="cal-num">D3</div><div class="cal-type">LEGS</div><div class="cal-muscles">Quads · Hams<br>Glutes · Calves<br>Core</div></div><div class="cal-accent"></div></div>
+      <div class="cal-day day-rest"><div class="cal-header">Thursday</div><div class="cal-body"><div class="cal-num">—</div><div class="cal-type">REST</div><div class="cal-muscles">Walk 20 min<br>Stretch / Roll<br>Eat &amp; Sleep</div></div><div class="cal-accent"></div></div>
+      <div class="cal-day day-upper"><div class="cal-header">Friday</div><div class="cal-body"><div class="cal-num">D4</div><div class="cal-type">UPPER</div><div class="cal-muscles">Chest · Back<br>Shoulders<br>Arms</div></div><div class="cal-accent"></div></div>
+      <div class="cal-day day-lower"><div class="cal-header">Saturday</div><div class="cal-body"><div class="cal-num">D5</div><div class="cal-type">LOWER</div><div class="cal-muscles">Quads · Hams<br>Glutes<br>Calves · Core</div></div><div class="cal-accent"></div></div>
+      <div class="cal-day day-rest"><div class="cal-header">Sunday</div><div class="cal-body"><div class="cal-num">—</div><div class="cal-type">REST</div><div class="cal-muscles">Full Recovery<br>Meal Prep<br>Recharge</div></div><div class="cal-accent"></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="sec-label">// Muscle Frequency</div>
+    <div class="sec-title">EVERY MUSCLE — 2× PER WEEK</div>
+    <table class="freq-table">
+      <thead><tr><th>Muscle Group</th><th>Trained On</th><th>Weekly Sets</th><th>Frequency</th><th>Volume</th></tr></thead>
+      <tbody>
+        <tr><td><span class="muscle-name">Chest</span></td><td><span style="color:var(--push);font-weight:700;font-size:12px;">PUSH</span> + <span style="color:var(--upper);font-weight:700;font-size:12px;">UPPER</span></td><td style="font-family:monospace;font-weight:700;">14–16 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:78%;background:var(--push)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Back</span></td><td><span style="color:var(--pull);font-weight:700;font-size:12px;">PULL</span> + <span style="color:var(--upper);font-weight:700;font-size:12px;">UPPER</span></td><td style="font-family:monospace;font-weight:700;">16–18 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:88%;background:var(--pull)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Shoulders</span></td><td><span style="color:var(--push);font-weight:700;font-size:12px;">PUSH</span> + <span style="color:var(--upper);font-weight:700;font-size:12px;">UPPER</span></td><td style="font-family:monospace;font-weight:700;">12–14 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:66%;background:var(--push)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Biceps</span></td><td><span style="color:var(--pull);font-weight:700;font-size:12px;">PULL</span> + <span style="color:var(--upper);font-weight:700;font-size:12px;">UPPER</span></td><td style="font-family:monospace;font-weight:700;">10–12 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:56%;background:var(--pull)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Triceps</span></td><td><span style="color:var(--push);font-weight:700;font-size:12px;">PUSH</span> + <span style="color:var(--upper);font-weight:700;font-size:12px;">UPPER</span></td><td style="font-family:monospace;font-weight:700;">10–12 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:56%;background:var(--push)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Quads</span></td><td><span style="color:var(--legs);font-weight:700;font-size:12px;">LEGS</span> + <span style="color:var(--lower);font-weight:700;font-size:12px;">LOWER</span></td><td style="font-family:monospace;font-weight:700;">18–20 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:96%;background:var(--legs)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Hamstrings</span></td><td><span style="color:var(--legs);font-weight:700;font-size:12px;">LEGS</span> + <span style="color:var(--lower);font-weight:700;font-size:12px;">LOWER</span></td><td style="font-family:monospace;font-weight:700;">10–12 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:58%;background:var(--legs)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Glutes</span></td><td><span style="color:var(--legs);font-weight:700;font-size:12px;">LEGS</span> + <span style="color:var(--lower);font-weight:700;font-size:12px;">LOWER</span></td><td style="font-family:monospace;font-weight:700;">10–12 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:58%;background:var(--lower)"></span></span></td></tr>
+        <tr><td><span class="muscle-name">Calves + Core</span></td><td><span style="color:var(--legs);font-weight:700;font-size:12px;">LEGS</span> + <span style="color:var(--lower);font-weight:700;font-size:12px;">LOWER</span></td><td style="font-family:monospace;font-weight:700;">10–12 sets</td><td><span class="hit-dot hit-2">2× ✓</span></td><td><span class="vol-bar-wrap"><span class="vol-bar" style="width:54%;background:var(--lower)"></span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="sec-label">// Full Workout Programs</div>
+    <div class="sec-title">ALL 5 TRAINING DAYS</div>
+    <div class="tabs-row">
+      <button class="tab-btn t-push active" onclick="showPanel('push',this)">D1 — PUSH</button>
+      <button class="tab-btn t-pull" onclick="showPanel('pull',this)">D2 — PULL</button>
+      <button class="tab-btn t-legs" onclick="showPanel('legs',this)">D3 — LEGS</button>
+      <button class="tab-btn t-upper" onclick="showPanel('upper',this)">D4 — UPPER</button>
+      <button class="tab-btn t-lower" onclick="showPanel('lower',this)">D5 — LOWER</button>
+    </div>
+
+    <div class="panels-wrap">
+
+      <!-- PUSH -->
+      <div id="panel-push" class="panel p-push active">
+        <div class="panel-header"><div class="panel-title">PUSH DAY — Monday</div><div class="panel-meta">Chest · Shoulders · Triceps · ~60–65 min</div></div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Coaching Cue</th></tr></thead>
+          <tbody>
+            <tr><td class="ex-num">01</td><td><div class="ex-name">Barbell Bench Press <span class="focus-tag ft-str">STRENGTH</span></div><div class="ex-target">Chest · Front Delts · Triceps</div></td><td><span class="ex-sets" style="color:var(--push)">4 × 4–6</span></td><td class="ex-rest">3 min</td><td class="ex-cue">Scapulae retracted and depressed. 3-sec controlled descent. Drive explosively up. Primary strength builder — log the weight every single session and try to beat it.</td></tr>
+            <tr><td class="ex-num">02</td><td><div class="ex-name">Incline Dumbbell Press</div><div class="ex-target">Upper Chest · Front Delts</div></td><td><span class="ex-sets" style="color:var(--push)">3 × 8–10</span></td><td class="ex-rest">2 min</td><td class="ex-cue">30–45° incline. Deep stretch at the bottom. Squeeze upper chest hard at lockout. Don't let DBs touch at the top — keep constant tension throughout.</td></tr>
+            <tr><td class="ex-num">03</td><td><div class="ex-name">Overhead Press (Seated DB or BB)</div><div class="ex-target">Medial + Front Delts · Triceps · Upper Traps</div></td><td><span class="ex-sets" style="color:var(--push)">3 × 8–10</span></td><td class="ex-rest">2 min</td><td class="ex-cue">Full lockout at top. Don't flare elbows too wide. Brace core hard throughout. Seated removes lower back strain — smart for student recovery.</td></tr>
+            <tr><td class="ex-num">04</td><td><div class="ex-name">Cable Lateral Raises</div><div class="ex-target">Medial Delts — The Width Builder</div></td><td><span class="ex-sets" style="color:var(--push)">4 × 12–15</span></td><td class="ex-rest">75 sec</td><td class="ex-cue">Lead with pinky side slightly up. Slight forward lean. Zero momentum. 1-sec pause at the top. This single exercise builds the wide-shoulder look that defines an athletic physique.</td></tr>
+            <tr><td class="ex-num">05</td><td><div class="ex-name">Pec Deck Fly <span class="swap-badge">✦ YOUR CHOICE</span></div><div class="ex-target">Chest — Peak Contraction · Inner Chest Development</div></td><td><span class="ex-sets" style="color:var(--push)">3 × 12–15</span></td><td class="ex-rest">75 sec</td><td class="ex-cue">Don't let the weight plates touch between reps — constant tension. Slight bend in elbows throughout. Squeeze hard for 1 full second at peak. The fixed machine path isolates chest better than cables for most people — great choice.</td></tr>
+            <tr><td class="ex-num">06</td><td><div class="ex-name">Dips <span class="focus-tag ft-str">CHOOSE LEVEL BELOW</span></div><div class="ex-target">Triceps · Lower Chest · Front Delts</div></td><td><span class="ex-sets" style="color:var(--push)">3 × 10–15</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">Pick the hardest variation you can do with clean form. Progress to the next level once you can hit 15 clean reps at your current variation.</td></tr>
+          </tbody>
+        </table>
+        <div class="dips-box">
+          <div class="dips-title">── DIPS OPTIONS — Pick Your Current Level, Progress Up</div>
+          <div class="dips-grid">
+            <div class="dip-card"><div class="dip-name">🟢 Bench Dips</div><div class="dip-note">Hands on bench behind you, feet flat on floor. Easiest variation. Progress by elevating your feet on another bench.</div></div>
+            <div class="dip-card"><div class="dip-name">🟡 Assisted Machine Dips</div><div class="dip-note">Counter-weight reduces load. Reduce assistance by 5kg every 2 weeks until you reach full bodyweight.</div></div>
+            <div class="dip-card"><div class="dip-name">🟡 Bodyweight Bar Dips</div><div class="dip-note">Slight forward lean = more chest. Upright torso = more triceps. Full range — chest below the bar handles.</div></div>
+            <div class="dip-card"><div class="dip-name">🔴 Weighted Dips</div><div class="dip-note">Dip belt or DB between feet. Only when bodyweight dips are easy for 3×15 clean reps consistently.</div></div>
+            <div class="dip-card"><div class="dip-name">🟢 Diamond Push-Ups</div><div class="dip-note">Hands close together under chest, elbows point backward. Great tricep burnout if no dip station is available.</div></div>
+            <div class="dip-card"><div class="dip-name">🟡 Close-Grip Bench Press</div><div class="dip-note">Shoulder-width grip, elbows tucked tight. Best wrist-friendly swap if dips cause joint discomfort.</div></div>
+          </div>
+        </div>
+        <div class="panel-note"><b>Push Day:</b> ~18–20 working sets. Pec Deck at the end keeps constant tension on an already-fatigued chest — the ideal finishing move. Always start with the heaviest compound while your CNS is fresh.</div>
+      </div>
+
+      <!-- PULL -->
+      <div id="panel-pull" class="panel p-pull">
+        <div class="panel-header"><div class="panel-title">PULL DAY — Tuesday</div><div class="panel-meta">Back · Biceps · Rear Delts · ~60–65 min</div></div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Coaching Cue</th></tr></thead>
+          <tbody>
+            <tr><td class="ex-num">01</td><td><div class="ex-name">Lat Pulldown — Wide Overhand Grip <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-str">STRENGTH</span></div><div class="ex-target">Lats · Teres Major · Biceps · Rear Delts</div></td><td><span class="ex-sets" style="color:var(--pull)">4 × 6–8</span></td><td class="ex-rest">2.5 min</td><td class="ex-cue">Lean back slightly (~15°). Pull bar to upper chest — never behind the neck. Initiate with lats, not arms. Think "elbows to back pockets." This is your main strength builder that will directly translate to full pull-ups over the coming months.</td></tr>
+            <tr><td class="ex-num">02</td><td><div class="ex-name">Barbell Bent-Over Row <span class="focus-tag ft-str">STRENGTH</span></div><div class="ex-target">Mid-Back · Lower Lats · Biceps · Rhomboids</div></td><td><span class="ex-sets" style="color:var(--pull)">4 × 6–8</span></td><td class="ex-rest">2.5 min</td><td class="ex-cue">Hinge at 45°. Pull bar to lower chest/upper abs. Controlled descent. Builds the thick, dense back that defines an athletic V-taper physique.</td></tr>
+            <tr><td class="ex-num">03</td><td><div class="ex-name">Seated Cable Row — V-Bar</div><div class="ex-target">Mid-Back · Rhomboids · Lower Traps</div></td><td><span class="ex-sets" style="color:var(--pull)">3 × 10–12</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">Pull to belly button. Squeeze shoulder blades fully together at peak. Torso upright — don't lean and jerk the weight. Quality contraction over heavy load.</td></tr>
+            <tr><td class="ex-num">04</td><td><div class="ex-name">Supported Pull-Ups <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-prg">PULL-UP PRACTICE</span></div><div class="ex-target">Lats · Biceps · Core — Movement Pattern Training</div></td><td><span class="ex-sets" style="color:var(--pull)">3 × 5–8</span></td><td class="ex-rest">2 min</td><td class="ex-cue">Assisted machine or resistance band. Dead hang start every single rep. Lats initiate — not your arms. Full range: chest to bar. Focus on form, not reps. Reduce assistance level every 2 weeks consistently.</td></tr>
+            <tr><td class="ex-num">05</td><td><div class="ex-name">Reverse Pec Deck <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-warn">⚠ ADD BAND PULL-APARTS</span></div><div class="ex-target">Rear Delts · Rhomboids · Mid-Traps</div></td><td><span class="ex-sets" style="color:var(--pull)">3 × 15–20</span></td><td class="ex-rest">60 sec</td><td class="ex-cue">Face the pad. Arms parallel to floor, slight elbow bend. Squeeze rear delts at full extension. Light weight, full ROM. ⚠ Add 2×15 band pull-aparts to your warm-up — this replaces the external rotation work that face pulls provided, which is critical for shoulder health during heavy bench pressing.</td></tr>
+            <tr><td class="ex-num">06</td><td><div class="ex-name">EZ Bar Curl → Incline DB Curl <span class="focus-tag ft-sup">SUPERSET</span></div><div class="ex-target">Biceps Short Head + Long Head Peak</div></td><td><span class="ex-sets" style="color:var(--pull)">3 × 10–12 each</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">EZ bar first (heavier compound curl). Immediately to incline DB curls — incline maximally stretches the long head = more bicep peak. 3-sec negative on both. Zero swinging.</td></tr>
+          </tbody>
+        </table>
+        <div class="pullup-prog">
+          <strong style="color:var(--ink);">Pull-Up Progression Roadmap — Supported → Bodyweight → Weighted</strong>
+          <div class="prog-steps">
+            <div class="prog-step"><div class="prog-step-num">NOW — MONTH 1–2</div><div class="prog-step-text">Lat Pulldown (heavy strength work) + Assisted Pull-Ups (technique practice). Reduce band/machine assistance weekly.</div></div>
+            <div class="prog-step"><div class="prog-step-num">MONTH 2–3</div><div class="prog-step-text">Swap assisted pull-ups for full bodyweight pull-ups. Even 3–4 reps is progress. Quality over quantity at this stage.</div></div>
+            <div class="prog-step"><div class="prog-step-num">MONTH 3–4+</div><div class="prog-step-text">Bodyweight pull-ups for 3×8+. Add a dip belt or hold a DB between your feet. You're now an advanced lifter on this movement.</div></div>
+          </div>
+        </div>
+        <div class="panel-note"><b>Pull Day:</b> ~18–20 working sets. Back is your largest upper body muscle — the more you develop it, the faster your overall metabolism burns. Heavy compound rows + lat pulldown + pull-up practice = complete back development.</div>
+      </div>
+
+      <!-- LEGS -->
+      <div id="panel-legs" class="panel p-legs">
+        <div class="panel-header"><div class="panel-title">LEG DAY — Wednesday</div><div class="panel-meta">Quads · Hamstrings · Glutes · Calves · Core · ~65–70 min</div></div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Coaching Cue</th></tr></thead>
+          <tbody>
+            <tr><td class="ex-num">01</td><td><div class="ex-name">Hack Squat Machine <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-str">STRENGTH</span></div><div class="ex-target">Quads · Glutes · Hamstrings</div></td><td><span class="ex-sets" style="color:var(--legs)">4 × 6–8</span></td><td class="ex-rest">2.5 min</td><td class="ex-cue">Feet shoulder-width, toes slightly out. Full depth — thighs at least parallel to platform. The fixed bar path lets you focus entirely on pushing hard without worrying about balance. Log this every session. This is your primary leg strength builder.</td></tr>
+            <tr><td class="ex-num">02</td><td><div class="ex-name">Romanian Deadlift</div><div class="ex-target">Hamstrings · Glutes · Erectors</div></td><td><span class="ex-sets" style="color:var(--legs)">3 × 8–10</span></td><td class="ex-rest">2.5 min</td><td class="ex-cue">Soft knees. Push hips back — feel the hamstring stretch at the bottom. Bar drags straight down the legs. Flat back always. The stretch at the bottom is where the growth actually happens — don't rush through it.</td></tr>
+            <tr class="combo-row"><td class="ex-num">03A</td><td><div class="ex-name">Leg Press <span class="focus-tag ft-combo">QUAD COMBO — DO FIRST</span></div><div class="ex-target">Quads · Glutes — Compound Load</div></td><td><span class="ex-sets" style="color:var(--legs)">3 × 10–12</span></td><td class="ex-rest">No rest →</td><td class="ex-cue">Feet shoulder-width, mid-platform. Full depth without lower back rounding. Move straight to Leg Extension immediately after your last rep. The pre-fatigue makes the isolation dramatically more effective.</td></tr>
+            <tr class="combo-row"><td class="ex-num">03B</td><td><div class="ex-name">Leg Extension <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-combo">QUAD COMBO — DO SECOND</span></div><div class="ex-target">Quads — VMO · Teardrop · Full Quad Sweep (Isolation)</div></td><td><span class="ex-sets" style="color:var(--legs)">3 × 12–15</span></td><td class="ex-rest">2 min</td><td class="ex-cue">Straight after Leg Press. 1-sec squeeze at full extension. Slow 2-sec negative. This combo — heavy compound then isolation — is the fastest route to defined, swept quads and eliminating the skinny-leg look.</td></tr>
+            <tr><td class="ex-num">04</td><td><div class="ex-name">Lying / Seated Leg Curl</div><div class="ex-target">Hamstrings — Isolation</div></td><td><span class="ex-sets" style="color:var(--legs)">3 × 10–12</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">2-sec squeeze at peak. Slow 3-sec eccentric. Curl heels to glutes — not just bend knees. Full range of motion every rep.</td></tr>
+            <tr><td class="ex-num">05</td><td><div class="ex-name">Standing Calf Raises</div><div class="ex-target">Gastrocnemius — Primary Calf Muscle</div></td><td><span class="ex-sets" style="color:var(--legs)">4 × 15–20</span></td><td class="ex-rest">60 sec</td><td class="ex-cue">Full stretch below the step. Full contraction + 1-sec pause at top. Calves are slow-twitch dominant and need high reps with full ROM to grow. Don't bounce through the reps.</td></tr>
+            <tr><td class="ex-num">06</td><td><div class="ex-name">Cable Crunch</div><div class="ex-target">Rectus Abdominis · Core</div></td><td><span class="ex-sets" style="color:var(--legs)">3 × 12–15</span></td><td class="ex-rest">60 sec</td><td class="ex-cue">Kneel facing cable. Round through spine — rib cage to hips, not just head toward floor. Challenging weight. Abs are a muscle: train them progressively like every other muscle group.</td></tr>
+          </tbody>
+        </table>
+        <div class="panel-note"><b>Leg Day:</b> ~20–22 working sets. The 03A/03B Quad Combo is performed back-to-back with no rest between — only rest after completing both exercises. The hormonal response from heavy hack squats + RDL drives fat loss for 24–48 hrs post-session.</div>
+      </div>
+
+      <!-- UPPER -->
+      <div id="panel-upper" class="panel p-upper">
+        <div class="panel-header"><div class="panel-title">UPPER DAY — Friday</div><div class="panel-meta">Full Upper Body — Hypertrophy Focus · ~65–70 min</div></div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Coaching Cue</th></tr></thead>
+          <tbody>
+            <tr><td class="ex-num">01</td><td><div class="ex-name">DB Bench Press — Flat or Slight Incline <span class="focus-tag ft-hyp">HYPERTROPHY</span></div><div class="ex-target">Chest — 2nd Hit, Different Angle from Monday</div></td><td><span class="ex-sets" style="color:var(--upper)">4 × 8–12</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">Slightly different angle than Monday's barbell bench. Each DB moves independently so stabilisers work harder. Moderate weight — focus on mind-muscle connection and controlled, full range of motion.</td></tr>
+            <tr><td class="ex-num">02</td><td><div class="ex-name">Seated Machine Row <span class="swap-badge">✦ YOUR CHOICE</span></div><div class="ex-target">Mid-Back · Lats · Rhomboids — 2nd Hit</div></td><td><span class="ex-sets" style="color:var(--upper)">4 × 10–12</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">The machine path removes lower back fatigue — perfect for the 2nd back session when erectors are already worked from Tuesday. Full stretch forward, squeeze fully at peak. Excellent for tracking progressive overload over weeks.</td></tr>
+            <tr><td class="ex-num">03</td><td><div class="ex-name">Arnold Press / DB Shoulder Press</div><div class="ex-target">All 3 Deltoid Heads — Front, Medial, Rear</div></td><td><span class="ex-sets" style="color:var(--upper)">3 × 10–12</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">Arnold: start palms facing you, rotate to palms forward as you press. Hits all 3 delt heads in one movement — no other shoulder exercise does this. If wrists hurt, standard DB press is fine.</td></tr>
+            <tr><td class="ex-num">04</td><td><div class="ex-name">Supported Pull-Ups <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-prg">2nd PRACTICE SESSION</span></div><div class="ex-target">Lats · Biceps — 2nd Pull-Up Practice of the Week</div></td><td><span class="ex-sets" style="color:var(--upper)">3 × 5–8</span></td><td class="ex-rest">2 min</td><td class="ex-cue">Second pull-up practice this week. Same cues always: dead hang, lats first, full range. Two practice sessions per week is the optimal frequency for mastering this movement. Expect noticeable progress within 4–6 weeks.</td></tr>
+            <tr><td class="ex-num">05</td><td><div class="ex-name">Lateral Raise → Front Raise <span class="focus-tag ft-sup">SUPERSET</span></div><div class="ex-target">Medial + Front Delts — Boulder Shoulder Combo</div></td><td><span class="ex-sets" style="color:var(--upper)">3 × 12 each</span></td><td class="ex-rest">75 sec</td><td class="ex-cue">Light DBs. Zero momentum on either exercise. Laterals: lead with pinky. Front raises: thumbs slightly up. This combination fully rounds out the shoulder cap — the 3D boulder shoulder look comes from here.</td></tr>
+            <tr><td class="ex-num">06</td><td><div class="ex-name">Hammer Curl → EZ Bar Curl <span class="focus-tag ft-sup">SUPERSET</span></div><div class="ex-target">Brachialis Thickness + Biceps Peak</div></td><td><span class="ex-sets" style="color:var(--upper)">3 × 10–12 each</span></td><td class="ex-rest">75 sec</td><td class="ex-cue">Hammer first (targets brachialis = arm thickness). EZ bar second (targets bicep peak). Slow negatives on both. This builds complete, full arms — not just one-dimensional bicep development.</td></tr>
+            <tr><td class="ex-num">07</td><td><div class="ex-name">Tricep Pushdown → Overhead Cable Extension <span class="focus-tag ft-sup">SUPERSET</span></div><div class="ex-target">Triceps — All 3 Heads: Lateral + Medial + Long</div></td><td><span class="ex-sets" style="color:var(--upper)">3 × 10–12 each</span></td><td class="ex-rest">75 sec</td><td class="ex-cue">Pushdown hits lateral and medial heads. Overhead extension stretches the long head maximally — the largest portion of the tricep. Together they cover all 3 heads completely. Remember: triceps are 2/3 of your arm size.</td></tr>
+          </tbody>
+        </table>
+        <div class="panel-note"><b>Upper Day:</b> ~20–22 working sets. Your aesthetic sculpting session — moderate weight, full range, intentional every rep. The supersets keep intensity high and the session efficient. Every set should feel like it's building something specific.</div>
+      </div>
+
+      <!-- LOWER -->
+      <div id="panel-lower" class="panel p-lower">
+        <div class="panel-header"><div class="panel-title">LOWER DAY — Saturday</div><div class="panel-meta">Quads · Hamstrings · Glutes · Calves · Core · ~65–70 min</div></div>
+        <table class="ex-table">
+          <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Coaching Cue</th></tr></thead>
+          <tbody>
+            <tr><td class="ex-num">01</td><td><div class="ex-name">Bulgarian Split Squat <span class="focus-tag ft-hyp">HYPERTROPHY</span></div><div class="ex-target">Quads · Glutes · Hip Flexors · Stabilisers</div></td><td><span class="ex-sets" style="color:var(--lower)">4 × 8–10 / leg</span></td><td class="ex-rest">2 min</td><td class="ex-cue">Rear foot on bench. Front foot far enough that front knee doesn't track past toes. Hold DBs or use a barbell. Intentionally different from Wednesday's Hack Squat — different stimulus, same muscles. Embrace the discomfort. This exercise builds quad and glute separation faster than almost anything else.</td></tr>
+            <tr><td class="ex-num">02</td><td><div class="ex-name">Conventional Deadlift <span class="focus-tag ft-str">STRENGTH — KEEP IT</span></div><div class="ex-target">Full Posterior Chain — Hamstrings · Glutes · Back · Traps</div></td><td><span class="ex-sets" style="color:var(--lower)">4 × 4–6</span></td><td class="ex-rest">3 min</td><td class="ex-cue">Feet hip-width. Brace completely before pulling. Pull the slack from the bar first. Push the floor away — don't think "pull." Bar stays in contact with legs the entire way up. The most powerful exercise for total body hormonal response. Never skip this.</td></tr>
+            <tr><td class="ex-num">03</td><td><div class="ex-name">Hip Thrust (Bodyweight → Barbell)</div><div class="ex-target">Glutes — Peak Contraction Emphasis</div></td><td><span class="ex-sets" style="color:var(--lower)">3 × 12–15</span></td><td class="ex-rest">90 sec</td><td class="ex-cue">Shoulders on bench. Bar over hip creases with a pad. Drive hips up, squeeze glutes hard for 2 full seconds at the top. Complements the RDL from Wednesday by hitting glutes at peak contraction rather than during a stretch.</td></tr>
+            <tr class="combo-row lower"><td class="ex-num">04A</td><td><div class="ex-name">Leg Press <span class="focus-tag ft-combo">QUAD COMBO — DO FIRST</span></div><div class="ex-target">Quads · Glutes — Compound Load</div></td><td><span class="ex-sets" style="color:var(--lower)">3 × 10–12</span></td><td class="ex-rest">No rest →</td><td class="ex-cue">Feet shoulder-width, mid-platform. Full depth. Move straight to Leg Extension after your last rep — no rest between 04A and 04B. After BSS and Deadlifts your legs are already working. The pre-fatigue makes this combo devastating.</td></tr>
+            <tr class="combo-row lower"><td class="ex-num">04B</td><td><div class="ex-name">Leg Extension <span class="swap-badge">✦ YOUR CHOICE</span> <span class="focus-tag ft-combo">QUAD COMBO — DO SECOND</span></div><div class="ex-target">Quads — VMO · Teardrop · Full Quad Sweep (Isolation)</div></td><td><span class="ex-sets" style="color:var(--lower)">3 × 12–15</span></td><td class="ex-rest">2 min</td><td class="ex-cue">Immediately after Leg Press. 1-sec squeeze at full extension. Slow controlled negative. Your quads now get Leg Press + Extension on BOTH leg days this week — that is the fastest possible route to eliminating the skinny-leg look and torching belly fat.</td></tr>
+            <tr><td class="ex-num">05</td><td><div class="ex-name">Seated Calf Raises</div><div class="ex-target">Soleus — The Lower, Rounder Calf Muscle</div></td><td><span class="ex-sets" style="color:var(--lower)">4 × 15–20</span></td><td class="ex-rest">60 sec</td><td class="ex-cue">Seated targets the soleus — different from Wednesday's standing raises which hit the gastrocnemius. Both sessions combined give you complete calf development. Full stretch, full contraction, 1-sec pause at top every rep.</td></tr>
+            <tr><td class="ex-num">06</td><td><div class="ex-name">Cable Crunch + Plank <span class="focus-tag ft-sup">SUPERSET</span></div><div class="ex-target">Rectus Abdominis · Deep Core · Transverse Abdominis</div></td><td><span class="ex-sets" style="color:var(--lower)">3 × 12 + 45 sec</span></td><td class="ex-rest">75 sec</td><td class="ex-cue">Cable crunch: round spine, rib cage to hips. Immediately hold a plank. Core is trained twice this week — Leg Day and here. Strong core = flatter-looking stomach, better posture, and more power on every other compound lift.</td></tr>
+          </tbody>
+        </table>
+        <div class="panel-note"><b>Lower Day:</b> ~20–22 working sets. The 04A/04B Quad Combo is back-to-back with no rest between. Deadlifts on this day create the biggest hormonal response of the entire week — testosterone and GH spike drives fat loss for 24–48 hours after. Never skip Lower Day.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="sec-label">// The Science</div>
+    <div class="sec-title">WHY THIS SPLIT IS ELITE</div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-n">01</div><div class="why-title">PPL Gives Volume Depth</div><div class="why-body">Each PPL day dedicates an entire session to one movement pattern — more exercises, more angles, more volume. This depth is what turns muscles from flat to full and defined.</div></div>
+      <div class="why-card"><div class="why-n">02</div><div class="why-title">Upper/Lower Gives Frequency</div><div class="why-body">The Upper/Lower block at week's end hits every muscle a 2nd time while the PPL stimulus is still active. This is the exact protein synthesis window where hypertrophy is maximised.</div></div>
+      <div class="why-card"><div class="why-n">03</div><div class="why-title">Thursday Rest is Strategic</div><div class="why-body">It separates the exhausting PPL block from the Upper/Lower finish. You arrive at Friday's Upper session genuinely recovered and capable of training at full intensity.</div></div>
+      <div class="why-card"><div class="why-n">04</div><div class="why-title">Quad Combo Twice a Week</div><div class="why-body">Leg Press + Leg Extension back-to-back on both leg days means your quads get compound AND isolation work twice per week. The fastest protocol for sweeping, defined quad development.</div></div>
+      <div class="why-card"><div class="why-n">05</div><div class="why-title">Deadlifts Drive Recomp</div><div class="why-body">Keeping conventional deadlifts was the right call. No exercise creates a greater testosterone and GH surge. That hormonal response drives fat loss for 24–48 hours after every Lower Day session.</div></div>
+      <div class="why-card"><div class="why-n">06</div><div class="why-title">Built-In Pull-Up Progression</div><div class="why-body">Two supported pull-up sessions per week is the optimal frequency for mastering this movement. The Lat Pulldown builds strength; supported pull-ups build the pattern. You'll own this in 8–12 weeks.</div></div>
+    </div>
+  </div>
+
+  <div class="coach-note">
+    <div class="ava">🎯</div>
+    <div>
+      <div class="cn-title">Coach's Final Word</div>
+      <div class="cn-body">Every swap you made is intelligent. Pec Deck gives better constant tension than cables for most people. Hack Squat removes the technique barrier so you can focus purely on loading the quads. Adding Leg Press + Leg Extension together on both leg days is one of the most effective quad protocols that exists — it's exactly how competitive physique athletes build that swept, defined quad look. Keeping the conventional deadlift was the correct decision: it is the single most irreplaceable exercise for posterior chain development and the hormonal response it generates. Run this exact plan for 16 weeks without changing anything. Log every set. Hit your protein. Sleep 8 hours. That is the formula and nothing about it is complicated.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showPanel(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
